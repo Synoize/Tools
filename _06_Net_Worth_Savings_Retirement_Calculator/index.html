@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Net Worth / Savings Goal / Retirement Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 md:mt-10 md:mb-10">
+
+  <div class="w-full md:max-w-4xl mx-auto bg-white p-6">
+    <h1 class="text-2xl font-bold mb-4">Net Worth / Savings Goal / Retirement Calculator</h1>
+
+    <div class="space-y-10">
+
+      <!-- NET WORTH CALCULATOR -->
+      <section>
+        <h2 class="text-xl font-semibold mb-3">1. Net Worth Calculator</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm">Total Assets (₹)</label>
+            <input id="nwAssets" type="number" value="1000000" class="w-full p-3 mt-1 border rounded-md" />
+          </div>
+          <div>
+            <label class="text-sm">Total Liabilities (₹)</label>
+            <input id="nwLiabilities" type="number" value="200000" class="w-full p-3 mt-1 border rounded-md" />
+          </div>
+        </div>
+
+        <button onclick="calcNetWorth()" class="mt-4 w-full bg-blue-600 text-white p-3 rounded-md">Calculate Net Worth</button>
+
+        <div id="nwResult" class="hidden mt-3 text-lg font-semibold"></div>
+      </section>
+
+
+      <!-- SAVINGS GOAL CALCULATOR -->
+      <section>
+        <h2 class="text-xl font-semibold mb-3">2. Savings Goal Calculator</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm">Target Amount (₹)</label>
+            <input id="sgTarget" type="number" value="500000" class="w-full p-3 mt-1 border rounded-md" />
+          </div>
+          <div>
+            <label class="text-sm">Monthly Contribution (₹)</label>
+            <input id="sgMonthly" type="number" value="5000" class="w-full p-3 mt-1 border rounded-md" />
+          </div>
+          <div>
+            <label class="text-sm">Expected Annual Return (%)</label>
+            <input id="sgRate" type="number" value="8" step="0.1" class="w-full p-3 mt-1 border rounded-md" />
+          </div>
+        </div>
+
+        <button onclick="calcSavingsGoal()" class="mt-4 w-full bg-green-600 text-white p-3 rounded-md">Calculate Time to Reach Goal</button>
+
+        <div id="sgResult" class="hidden mt-3 text-lg font-semibold"></div>
+      </section>
+
+
+      <!-- RETIREMENT CALCULATOR -->
+      <section>
+        <h2 class="text-xl font-semibold mb-3">3. Retirement Calculator</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm">Current Age</label>
+            <input id="rtAge" type="number" value="25" class="w-full p-3 mt-1 border rounded-md" />
+          </div>
+          <div>
+            <label class="text-sm">Retirement Age</label>
+            <input id="rtRetireAge" type="number" value="60" class="w-full p-3 mt-1 border rounded-md" />
+          </div>
+          <div>
+            <label class="text-sm">Monthly Investment (₹)</label>
+            <input id="rtMonthly" type="number" value="10000" class="w-full p-3 mt-1 border rounded-md" />
+          </div>
+          <div>
+            <label class="text-sm">Expected Annual Return (%)</label>
+            <input id="rtRate" type="number" value="10" step="0.1" class="w-full p-3 mt-1 border rounded-md" />
+          </div>
+        </div>
+
+        <button onclick="calcRetirement()" class="mt-4 w-full bg-purple-600 text-white p-3 rounded-md">Calculate Retirement Corpus</button>
+
+        <div id="rtResult" class="hidden mt-3 text-lg font-semibold"></div>
+      </section>
+
+    </div>
+  </div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

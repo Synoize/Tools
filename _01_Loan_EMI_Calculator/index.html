@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan EMI Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 md:mt-10 md:mb-10">
+
+  <div class="w-full md:max-w-4xl mx-auto bg-white p-6 shadow-md">
+    <h1 class="text-2xl font-bold mb-4">Loan EMI Calculator</h1>
+
+    <!-- Inputs -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label class="text-sm text-gray-600">Loan Amount</label>
+        <input id="loanAmount" type="number" value="500000" class="w-full p-3 mt-1 border rounded-md" />
+      </div>
+
+      <div>
+        <label class="text-sm text-gray-600">Annual Interest Rate (%)</label>
+        <input id="interestRate" type="number" value="7.5" step="0.01" class="w-full p-3 mt-1 border rounded-md" />
+      </div>
+
+      <div>
+        <label class="text-sm text-gray-600">Tenure (Years)</label>
+        <input id="tenureYears" type="number" value="5" class="w-full p-3 mt-1 border rounded-md" />
+      </div>
+
+      <div>
+        <label class="text-sm text-gray-600">Additional Months</label>
+        <input id="tenureMonths" type="number" value="0" class="w-full p-3 mt-1 border rounded-md" />
+      </div>
+    </div>
+
+    <button onclick="calculateEMI()" class="mt-5 w-full bg-blue-600 text-white p-3 rounded-md hover:bg-blue-700">Calculate EMI</button>
+
+    <!-- Summary -->
+    <div id="summary" class="mt-6 hidden">
+      <h2 class="text-xl font-semibold mb-3">Summary</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-lg">
+        <div>Monthly EMI: <span id="emi" class="font-bold"></span></div>
+        <div>Total Interest: <span id="totalInterest" class="text-red-600 font-bold"></span></div>
+        <div>Total Payment: <span id="totalPayment" class="font-bold"></span></div>
+        <div>Total Months: <span id="totalMonths" class="font-bold"></span></div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div id="tableSection" class="mt-6 hidden">
+      <h2 class="text-xl font-semibold mb-2">Amortization Schedule</h2>
+
+      <div class="overflow-x-auto border rounded-md">
+        <table class="min-w-full text-sm">
+          <thead class="bg-gray-200">
+            <tr>
+              <th class="p-2 text-left">Month</th>
+              <th class="p-2 text-left">Payment</th>
+              <th class="p-2 text-left">Principal</th>
+              <th class="p-2 text-left">Interest</th>
+              <th class="p-2 text-left">Remaining</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="overflow-y-auto"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

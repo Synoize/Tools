@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currency & Crypto Profit Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 md:mt-10 md:mb-10">
+
+  <div class="w-full md:max-w-4xl mx-auto bg-white p-6 shadow-md">
+    <h1 class="text-2xl font-bold mb-4">Currency Converter / Forex / Crypto Profit Calculator</h1>
+
+    <!-- CURRENCY CONVERTER -->
+    <div class="mb-8">
+      <h2 class="text-xl font-semibold mb-3">Currency Converter</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <div>
+          <label class="text-sm text-gray-600">Amount</label>
+          <input id="curAmount" type="number" value="100" class="w-full mt-1 p-3 border rounded-md">
+        </div>
+
+        <div>
+          <label class="text-sm text-gray-600">From Currency</label>
+          <select id="fromCurrency" class="w-full mt-1 p-3 border rounded-md">
+            <option value="INR">INR</option>
+            <option value="USD" selected>USD</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="text-sm text-gray-600">To Currency</label>
+          <select id="toCurrency" class="w-full mt-1 p-3 border rounded-md">
+            <option value="INR" selected>INR</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+          </select>
+        </div>
+
+      </div>
+
+      <button onclick="convertCurrency()" class="mt-5 w-full bg-blue-600 text-white p-3 rounded-md hover:bg-blue-700">
+        Convert
+      </button>
+
+      <p id="currencyResult" class="text-lg font-semibold mt-4 hidden"></p>
+    </div>
+
+    <hr class="my-6">
+
+    <!-- FOREX PROFIT CALCULATOR -->
+    <div class="mb-8">
+      <h2 class="text-xl font-semibold mb-3">Forex Profit / Loss Calculator</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="text-sm text-gray-600">Buy Price</label>
+          <input id="forexBuy" type="number" value="82" class="w-full mt-1 p-3 border rounded-md">
+        </div>
+
+        <div>
+          <label class="text-sm text-gray-600">Sell Price</label>
+          <input id="forexSell" type="number" value="84" class="w-full mt-1 p-3 border rounded-md">
+        </div>
+
+        <div>
+          <label class="text-sm text-gray-600">Units Purchased</label>
+          <input id="forexUnits" type="number" value="1000" class="w-full mt-1 p-3 border rounded-md">
+        </div>
+      </div>
+
+      <button onclick="calculateForex()" class="mt-5 w-full bg-green-600 text-white p-3 rounded-md hover:bg-green-700">
+        Calculate Profit
+      </button>
+
+      <p id="forexResult" class="text-lg font-semibold mt-4 hidden"></p>
+    </div>
+
+    <hr class="my-6">
+
+    <!-- CRYPTO PROFIT CALCULATOR -->
+    <div>
+      <h2 class="text-xl font-semibold mb-3">Crypto Profit / Loss Calculator</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <div>
+          <label class="text-sm text-gray-600">Buy Price</label>
+          <input id="cryptoBuy" type="number" value="50000" class="w-full mt-1 p-3 border rounded-md">
+        </div>
+
+        <div>
+          <label class="text-sm text-gray-600">Sell Price</label>
+          <input id="cryptoSell" type="number" value="60000" class="w-full mt-1 p-3 border rounded-md">
+        </div>
+
+        <div>
+          <label class="text-sm text-gray-600">Quantity</label>
+          <input id="cryptoQty" type="number" value="0.1" class="w-full mt-1 p-3 border rounded-md">
+        </div>
+
+      </div>
+
+      <button onclick="calculateCrypto()" class="mt-5 w-full bg-purple-600 text-white p-3 rounded-md hover:bg-purple-700">
+        Calculate Profit
+      </button>
+
+      <p id="cryptoResult" class="text-lg font-semibold mt-4 hidden"></p>
+    </div>
+
+  </div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

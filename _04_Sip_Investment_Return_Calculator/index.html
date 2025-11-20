@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SIP / Investment Return Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 md:mt-10 md:mb-10">
+  <div class="w-full max-w-4xl mx-auto bg-white p-6 shadow-md">
+    <h1 class="text-2xl font-semibold mb-4">SIP / Investment Return Calculator</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label class="text-sm text-gray-600">Monthly SIP / Contribution (₹)</label>
+        <input id="monthly" type="number" value="5000" class="w-full p-3 mt-1 border rounded-md" />
+      </div>
+
+      <div>
+        <label class="text-sm text-gray-600">Initial Lump Sum (₹)</label>
+        <input id="lumpsum" type="number" value="0" class="w-full p-3 mt-1 border rounded-md" />
+      </div>
+
+      <div>
+        <label class="text-sm text-gray-600">Expected Annual Return (%)</label>
+        <input id="rate" type="number" step="0.01" value="12" class="w-full p-3 mt-1 border rounded-md" />
+      </div>
+
+      <div>
+        <label class="text-sm text-gray-600">Investment Tenure (Years)</label>
+        <input id="years" type="number" value="10" class="w-full p-3 mt-1 border rounded-md" />
+      </div>
+
+      <div class="md:col-span-2">
+        <label class="text-sm text-gray-600">Contribution Timing</label>
+        <select id="timing" class="w-full p-3 mt-1 border rounded-md">
+          <option value="end">End of Period (ordinary)</option>
+          <option value="start">Start of Period (annuity due)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="flex gap-3 mt-5">
+      <button onclick="calculateSIP()" class="flex-1 bg-blue-600 text-white p-3 rounded-md hover:bg-blue-700">Calculate</button>
+      <button onclick="resetForm()" class="flex-1 border p-3 rounded-md">Reset</button>
+    </div>
+
+    <div id="results" class="mt-6 hidden">
+      <h2 class="text-xl font-semibold mb-3">Result</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-lg">
+        <div>Total Invested: <span id="invested" class="font-bold"></span></div>
+        <div>Future Value: <span id="futureValue" class="font-bold"></span></div>
+        <div>Total Gain: <span id="gain" class="text-green-600 font-bold"></span></div>
+        <div>CAGR (annualized): <span id="cagr" class="font-bold"></span></div>
+      </div>
+
+      <div class="mt-6">
+        <h3 class="font-semibold mb-2">Yearly Snapshot</h3>
+        <div class="overflow-x-auto border rounded-md">
+          <table class="min-w-full text-sm">
+            <thead class="bg-gray-50">
+              <tr>
+                <th class="p-2 text-left">Year</th>
+                <th class="p-2 text-left">Invested (₹)</th>
+                <th class="p-2 text-left">Value at Year End (₹)</th>
+                <th class="p-2 text-left">Gain (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="yearlyBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-4 flex gap-3">
+        <button onclick="downloadCSV()" class="px-4 py-2 bg-green-600 text-white rounded-md">Download CSV</button>
+        <button onclick="copySummary()" class="px-4 py-2 border rounded-md">Copy Summary</button>
+      </div>
+    </div>
+
+    <p class="mt-4 text-xs text-gray-500">Note: This calculator assumes constant returns and monthly compounding. Real market returns vary.</p>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

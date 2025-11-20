@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FD / RD Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 md:mt-10 md:mb-10">
+  <div class="w-full max-w-4xl mx-auto bg-white p-6 shadow-md">
+    <h1 class="text-2xl font-bold mb-4">Fixed Deposit (FD) Calculator</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label class="text-sm text-gray-600">Deposit Amount</label>
+        <input id="fdAmount" type="number" value="100000" class="w-full p-3 mt-1 border rounded-md" />
+      </div>
+      <div>
+        <label class="text-sm text-gray-600">Interest Rate (%)</label>
+        <input id="fdRate" type="number" value="7" step="0.01" class="w-full p-3 mt-1 border rounded-md" />
+      </div>
+      <div>
+        <label class="text-sm text-gray-600">Tenure (Years)</label>
+        <input id="fdYears" type="number" value="5" class="w-full p-3 mt-1 border rounded-md" />
+      </div>
+      <div>
+        <label class="text-sm text-gray-600">Compounding</label>
+        <select id="fdComp" class="w-full p-3 mt-1 border rounded-md">
+          <option value="1">Yearly</option>
+          <option value="2">Half-Yearly</option>
+          <option value="4">Quarterly</option>
+          <option value="12" selected>Monthly</option>
+        </select>
+      </div>
+    </div>
+
+    <button onclick="calcFD()" class="mt-5 w-full bg-blue-600 text-white p-3 rounded-md hover:bg-blue-700">Calculate FD</button>
+
+    <div id="fdResult" class="mt-5 hidden text-lg">
+      <p>Maturity Value: <span id="fdMaturity" class="font-bold"></span></p>
+      <p>Total Interest: <span id="fdInterest" class="font-bold text-green-600"></span></p>
+    </div>
+  </div>
+
+  <div class="w-full max-w-4xl mx-auto bg-white p-6 shadow-md">
+    <h1 class="text-2xl font-bold mb-4">Recurring Deposit (RD) Calculator</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label class="text-sm text-gray-600">Monthly Deposit</label>
+        <input id="rdAmount" type="number" value="5000" class="w-full p-3 mt-1 border rounded-md" />
+      </div>
+      <div>
+        <label class="text-sm text-gray-600">Interest Rate (%)</label>
+        <input id="rdRate" type="number" value="7" step="0.01" class="w-full p-3 mt-1 border rounded-md" />
+      </div>
+      <div>
+        <label class="text-sm text-gray-600">Tenure (Months)</label>
+        <input id="rdMonths" type="number" value="36" class="w-full p-3 mt-1 border rounded-md" />
+      </div>
+    </div>
+
+    <button onclick="calcRD()" class="mt-5 w-full bg-green-600 text-white p-3 rounded-md hover:bg-green-700">Calculate RD</button>
+
+    <div id="rdResult" class="mt-5 hidden text-lg">
+      <p>Maturity Value: <span id="rdMaturity" class="font-bold"></span></p>
+      <p>Total Interest: <span id="rdInterest" class="font-bold text-blue-600"></span></p>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
